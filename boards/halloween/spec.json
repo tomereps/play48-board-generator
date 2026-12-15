@@ -1,0 +1,179 @@
+{
+  "title": "Spooky Sweets",
+  "tagline": "Match the treats, dodge the tricks!",
+  "font": "Chewy",
+  "palette": {
+    "sky": "#3a2466",
+    "panel": "#1a1030",
+    "tile": "#f3e9d8",
+    "title": "#ff9a1f",
+    "text": "#f5e6ff",
+    "accent": "#8cff3a"
+  },
+  "background": "A misty purple night sky with a soft glowing full moon above the faint silhouettes of rolling hills and a distant crooked house.",
+  "icons": [
+    {
+      "name": "Pumpkin",
+      "look": "round carved jack-o'-lantern with a glowing grin and a short stem",
+      "color": "#ff8a1c"
+    },
+    {
+      "name": "Witch Hat",
+      "look": "chunky pointed hat with a bent tip and a wide brim",
+      "color": "#8e44d6"
+    },
+    {
+      "name": "Potion Flask",
+      "look": "round-bottomed glass flask with a short corked neck and bubbling liquid",
+      "color": "#4cd137"
+    },
+    {
+      "name": "Crescent Moon",
+      "look": "fat glowing crescent moon with a smooth curve",
+      "color": "#ffd93b"
+    },
+    {
+      "name": "Tombstone",
+      "look": "stubby arch-topped gravestone with a small crack",
+      "color": "#4a90e2"
+    },
+    {
+      "name": "Wrapped Candy",
+      "look": "plump sweet in a shiny wrapper with twisted flared ends",
+      "color": "#e8323c"
+    }
+  ],
+  "models": {
+    "spec": "anthropic/claude-fable-5.2",
+    "background": "openai/gpt-image-2.6/sunburst/text-to-image",
+    "icons": "openai/gpt-image-2.6/sunburst/text-to-image",
+    "cutout": "none needed"
+  },
+  "used_icons": [
+    {
+      "name": "Pumpkin",
+      "look": "round carved jack-o'-lantern with a glowing grin and a short stem",
+      "color": "#c9690f"
+    },
+    {
+      "name": "Witch Hat",
+      "look": "chunky pointed hat with a bent tip and a wide brim",
+      "color": "#803581"
+    },
+    {
+      "name": "Potion Flask",
+      "look": "round-bottomed glass flask with a short corked neck and bubbling liquid",
+      "color": "#60a35a"
+    },
+    {
+      "name": "Crescent Moon",
+      "look": "fat glowing crescent moon with a smooth curve",
+      "color": "#d9ab22"
+    },
+    {
+      "name": "Tombstone",
+      "look": "stubby arch-topped gravestone with a small crack",
+      "color": "#456eb6"
+    }
+  ],
+  "board": {
+    "theme": "Halloween",
+    "slug": "halloween",
+    "title": "Spooky Sweets",
+    "tagline": "Match the treats, dodge the tricks!",
+    "font": "Chewy",
+    "palette": {
+      "sky": "#3a2466",
+      "panel": "#1a1030",
+      "tile": "#f3e9d8",
+      "title": "#ff9a1f",
+      "text": "#f5e6ff",
+      "accent": "#8cff3a"
+    },
+    "tiles": [
+      {
+        "name": "Pumpkin",
+        "top": "#efdac1",
+        "bottom": "#e5bd94",
+        "edge": "#937658"
+      },
+      {
+        "name": "Witch Hat",
+        "top": "#e3d1d4",
+        "bottom": "#ccacba",
+        "edge": "#806976"
+      },
+      {
+        "name": "Potion Flask",
+        "top": "#dee3cd",
+        "bottom": "#c1d1ad",
+        "edge": "#78856c"
+      },
+      {
+        "name": "Crescent Moon",
+        "top": "#f2e4c4",
+        "bottom": "#ead49a",
+        "edge": "#97875d"
+      },
+      {
+        "name": "Tombstone",
+        "top": "#dadadd",
+        "bottom": "#b8bfcc",
+        "edge": "#707883"
+      }
+    ],
+    "cols": 7,
+    "rows": 7,
+    "grid": [
+      2,
+      3,
+      2,
+      2,
+      4,
+      3,
+      4,
+      3,
+      1,
+      1,
+      3,
+      1,
+      0,
+      0,
+      2,
+      0,
+      2,
+      2,
+      0,
+      0,
+      4,
+      4,
+      3,
+      0,
+      3,
+      4,
+      1,
+      1,
+      1,
+      4,
+      0,
+      2,
+      0,
+      1,
+      1,
+      1,
+      3,
+      4,
+      0,
+      4,
+      4,
+      2,
+      4,
+      1,
+      0,
+      2,
+      3,
+      3,
+      4
+    ]
+  }
+}

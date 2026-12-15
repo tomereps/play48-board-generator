@@ -1,0 +1,179 @@
+{
+  "title": "Dreidel Dash",
+  "tagline": "Spin, match and light up eight nights!",
+  "font": "Baloo 2",
+  "palette": {
+    "sky": "#2b4a8f",
+    "panel": "#0f1a3d",
+    "tile": "#eef3fb",
+    "title": "#ffd766",
+    "text": "#e6ecff",
+    "accent": "#4fc3f7"
+  },
+  "background": "A quiet snowy village at dusk under a deep blue sky with soft stars and a faint warm glow from distant windows.",
+  "icons": [
+    {
+      "name": "Dreidel",
+      "look": "chunky four-sided spinning top with a short stem and pointed base",
+      "color": "#2f7be0"
+    },
+    {
+      "name": "Gelt Coin",
+      "look": "shiny round gold foil chocolate coin with a ridged edge",
+      "color": "#f5c518"
+    },
+    {
+      "name": "Gift Box",
+      "look": "square wrapped present with a big bow on top",
+      "color": "#e23b3b"
+    },
+    {
+      "name": "Oil Jug",
+      "look": "pot-bellied clay cruse with one small handle and a cork",
+      "color": "#3fae5a"
+    },
+    {
+      "name": "Star Gem",
+      "look": "faceted six-pointed Star of David jewel",
+      "color": "#9b5de5"
+    },
+    {
+      "name": "Flame",
+      "look": "plump teardrop candle flame with a bright inner glow",
+      "color": "#ff8a1f"
+    }
+  ],
+  "models": {
+    "spec": "anthropic/claude-fable-5.2",
+    "background": "openai/gpt-image-2.6/sunburst/text-to-image",
+    "icons": "openai/gpt-image-2.6/sunburst/text-to-image",
+    "cutout": "none needed"
+  },
+  "used_icons": [
+    {
+      "name": "Gelt Coin",
+      "look": "shiny round gold foil chocolate coin with a ridged edge",
+      "color": "#df9d0d"
+    },
+    {
+      "name": "Gift Box",
+      "look": "square wrapped present with a big bow on top",
+      "color": "#d35b14"
+    },
+    {
+      "name": "Oil Jug",
+      "look": "pot-bellied clay cruse with one small handle and a cork",
+      "color": "#418731"
+    },
+    {
+      "name": "Star Gem",
+      "look": "faceted six-pointed Star of David jewel",
+      "color": "#9946d6"
+    },
+    {
+      "name": "Flame",
+      "look": "plump teardrop candle flame with a bright inner glow",
+      "color": "#e3851a"
+    }
+  ],
+  "board": {
+    "theme": "Hanukkah",
+    "slug": "hanukkah",
+    "title": "Dreidel Dash",
+    "tagline": "Spin, match and light up eight nights!",
+    "font": "Baloo 2",
+    "palette": {
+      "sky": "#2b4a8f",
+      "panel": "#0f1a3d",
+      "tile": "#eef3fb",
+      "title": "#ffd766",
+      "text": "#e6ecff",
+      "accent": "#4fc3f7"
+    },
+    "tiles": [
+      {
+        "name": "Gelt Coin",
+        "top": "#f0e8d5",
+        "bottom": "#e9d6aa",
+        "edge": "#978865"
+      },
+      {
+        "name": "Gift Box",
+        "top": "#eeddd6",
+        "bottom": "#e5bfac",
+        "edge": "#947667"
+      },
+      {
+        "name": "Oil Jug",
+        "top": "#d6e4db",
+        "bottom": "#b3ceb6",
+        "edge": "#6e826f"
+      },
+      {
+        "name": "Star Gem",
+        "top": "#e4daf6",
+        "bottom": "#d1b8ee",
+        "edge": "#857199"
+      },
+      {
+        "name": "Flame",
+        "top": "#f1e4d7",
+        "bottom": "#eaceaf",
+        "edge": "#988169"
+      }
+    ],
+    "cols": 7,
+    "rows": 7,
+    "grid": [
+      1,
+      2,
+      3,
+      3,
+      1,
+      1,
+      3,
+      0,
+      4,
+      4,
+      0,
+      1,
+      0,
+      1,
+      4,
+      0,
+      1,
+      1,
+      2,
+      0,
+      1,
+      4,
+      1,
+      0,
+      4,
+      1,
+      1,
+      3,
+      2,
+      4,
+      2,
+      1,
+      0,
+      1,
+      1,
+      3,
+      4,
+      0,
+      3,
+      3,
+      2,
+      3,
+      0,
+      2,
+      4,
+      4,
+      0,
+      3,
+      4
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+fal.ai key.txt
+*.key
+.env
+
+# local tooling and build output
+.claude/
+.impeccable/
+*.zip

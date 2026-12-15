@@ -1,0 +1,179 @@
+{
+  "title": "Neon Arcade Pop",
+  "tagline": "Insert coin. Match three. High score!",
+  "font": "Bungee",
+  "palette": {
+    "sky": "#1b0b40",
+    "panel": "#0d0221",
+    "tile": "#f1ecff",
+    "title": "#ffe14d",
+    "text": "#dff6ff",
+    "accent": "#ff2fd0"
+  },
+  "background": "A dim retro arcade hall at night with a soft magenta-to-indigo glow, a faint neon grid floor fading to the horizon and blurry cabinet silhouettes.",
+  "icons": [
+    {
+      "name": "Cherry Bonus",
+      "look": "two glossy round cherries joined by a short curved stem",
+      "color": "#ff3b4a"
+    },
+    {
+      "name": "Gold Token",
+      "look": "chunky round arcade coin with a raised rim and star stamp",
+      "color": "#ffd21f"
+    },
+    {
+      "name": "Pixel Invader",
+      "look": "blocky pixel alien with two antennae and square legs",
+      "color": "#3ddc5a"
+    },
+    {
+      "name": "Arcade Cabinet",
+      "look": "stubby upright arcade machine with glowing screen and angled top",
+      "color": "#2f8bff"
+    },
+    {
+      "name": "Joystick",
+      "look": "short stick with a big ball top on a wide square base",
+      "color": "#a14dff"
+    },
+    {
+      "name": "Maze Ghost",
+      "look": "dome-shaped ghost with a wavy bottom edge and two big eyes",
+      "color": "#ff8a1f"
+    }
+  ],
+  "models": {
+    "spec": "anthropic/claude-fable-5.2",
+    "background": "openai/gpt-image-2.6/sunburst/text-to-image",
+    "icons": "openai/gpt-image-2.6/sunburst/text-to-image",
+    "cutout": "none needed"
+  },
+  "used_icons": [
+    {
+      "name": "Cherry Bonus",
+      "look": "two glossy round cherries joined by a short curved stem",
+      "color": "#a73731"
+    },
+    {
+      "name": "Gold Token",
+      "look": "chunky round arcade coin with a raised rim and star stamp",
+      "color": "#d79813"
+    },
+    {
+      "name": "Pixel Invader",
+      "look": "blocky pixel alien with two antennae and square legs",
+      "color": "#2fa539"
+    },
+    {
+      "name": "Arcade Cabinet",
+      "look": "stubby upright arcade machine with glowing screen and angled top",
+      "color": "#2e6a94"
+    },
+    {
+      "name": "Maze Ghost",
+      "look": "dome-shaped ghost with a wavy bottom edge and two big eyes",
+      "color": "#d26a2b"
+    }
+  ],
+  "board": {
+    "theme": "1980s arcade",
+    "slug": "1980s-arcade",
+    "title": "Neon Arcade Pop",
+    "tagline": "Insert coin. Match three. High score!",
+    "font": "Bungee",
+    "palette": {
+      "sky": "#1b0b40",
+      "panel": "#0d0221",
+      "tile": "#f1ecff",
+      "title": "#ffe14d",
+      "text": "#dff6ff",
+      "accent": "#ff2fd0"
+    },
+    "tiles": [
+      {
+        "name": "Cherry Bonus",
+        "top": "#e9d3dd",
+        "bottom": "#d8aeb9",
+        "edge": "#896b70"
+      },
+      {
+        "name": "Gold Token",
+        "top": "#f0e3d8",
+        "bottom": "#e8cfaf",
+        "edge": "#968369"
+      },
+      {
+        "name": "Pixel Invader",
+        "top": "#d4e5de",
+        "bottom": "#afd4bc",
+        "edge": "#6a8772"
+      },
+      {
+        "name": "Arcade Cabinet",
+        "top": "#d4dbed",
+        "bottom": "#afc0db",
+        "edge": "#6a788a"
+      },
+      {
+        "name": "Maze Ghost",
+        "top": "#efdbdc",
+        "bottom": "#e6c0b7",
+        "edge": "#95786f"
+      }
+    ],
+    "cols": 7,
+    "rows": 7,
+    "grid": [
+      2,
+      2,
+      0,
+      1,
+      1,
+      3,
+      3,
+      2,
+      1,
+      0,
+      3,
+      3,
+      4,
+      0,
+      0,
+      1,
+      4,
+      1,
+      3,
+      2,
+      4,
+      0,
+      4,
+      0,
+      4,
+      1,
+      1,
+      2,
+      4,
+      0,
+      4,
+      3,
+      1,
+      3,
+      0,
+      3,
+      2,
+      1,
+      0,
+      4,
+      0,
+      1,
+      0,
+      3,
+      3,
+      1,
+      1,
+      3,
+      0
+    ]
+  }
+}

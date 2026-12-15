@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play48 board generator</title>
+<style>
+/* Tool chrome: fixed neutral colours, never themed. Only the board (in the frame) changes. */
+:root{--bg:#f5f5f6;--card:#fff;--ink:#1b1b21;--soft:#62626e;--line:#d8d8de;--btn:#1b1b21;--err:#b3261e}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+[hidden]{display:none!important}
+body{display:grid;grid-template:auto minmax(0,1fr)/280px minmax(0,1fr);font:15px/1.4 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.bar{grid-column:1/-1;padding:12px 16px 10px;display:grid;gap:8px;background:var(--card);border-bottom:1px solid var(--line)}
+form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+label{font-weight:700}
+input{flex:1 1 220px;min-width:0;font:inherit;font-size:16px;padding:9px 12px;border-radius:8px;border:1.5px solid #9a9aa6;background:#fff;color:var(--ink)}
+input::placeholder{color:#767683}
+:focus-visible{outline:3px solid #3b6fe0;outline-offset:2px}
+button{font:inherit;font-weight:600;cursor:pointer;border-radius:8px;border:0}
+#go{padding:10px 20px;font-size:16px;background:var(--btn);color:#fff}
+#go:disabled{opacity:.5;cursor:wait}
+#status{min-height:21px;color:var(--soft)}
+#status.err{color:var(--err);font-weight:600}
+#status b{color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chips span{color:var(--soft);font-size:13px}
+.chips button{padding:4px 11px;font-size:13px;background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+aside{overflow-y:auto;padding:14px 16px 20px;border-right:1px solid var(--line);background:var(--card)}
+aside h2{font-size:16px;margin-bottom:2px}
+aside .for{color:var(--soft);font-size:13px;margin-bottom:14px}
+aside h3{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--soft);margin:16px 0 7px}
+.bgthumb{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.bgthumb img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.icons{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.icons li{text-align:center;font-size:12px;line-height:1.25}
+.icons a{display:block;border-radius:8px;border:1px solid var(--line);margin-bottom:3px;padding:6px;
+  background:repeating-conic-gradient(#ececef 0 25%,#fff 0 50%) 0 0/16px 16px}
+.icons img{display:block;width:100%;aspect-ratio:1}
+.swatches{list-style:none;padding:0;display:grid;gap:5px}
+.swatches li{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;font-size:13px}
+.swatches i{width:22px;height:22px;border-radius:5px;border:1px solid rgba(0,0,0,.2)}
+.swatches code{font:12px Consolas,monospace;color:var(--soft)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px}
+dt{color:var(--soft)}
+main{min-height:0;display:flex}
+iframe{flex:1;width:100%;border:0;background:#e3e3e7}
+.empty{flex:1;display:grid;place-items:center;text-align:center;padding:30px;color:var(--soft);font-size:17px}
+@media (max-width:900px){body{grid-template-columns:220px minmax(0,1fr)}.icons{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:540px){
+  body{display:block;height:auto}
+  aside{border-right:0;border-bottom:1px solid var(--line)}
+  .icons{grid-template-columns:repeat(5,1fr)}
+  main{height:100vh}
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <form id="form">
+    <label for="theme">Theme</label>
+    <input id="theme" name="theme" maxlength="80" autocomplete="off" placeholder="Christmas, deep sea, 1980s arcade…" required>
+    <button id="go" type="submit">Reskin board</button>
+  </form>
+  <div id="status" role="status" aria-live="polite">Type any theme. A new board takes about a minute.</div>
+  <div class="chips" id="chips"></div>
+</div>
+
+<aside id="assets" aria-label="Generated assets" hidden>
+  <h2>Assets</h2>
+  <p class="for" id="for"></p>
+  <h3>Background</h3>
+  <a class="bgthumb" id="bglink" target="_blank" rel="noopener"></a>
+  <h3>Tile icons</h3>
+  <ul class="icons" id="icons"></ul>
+  <h3>Colours</h3>
+  <ul class="swatches" id="swatches"></ul>
+  <h3>Text</h3>
+  <dl><dt>Title</dt><dd id="a-title"></dd><dt>Tagline</dt><dd id="a-tagline"></dd><dt>Font</dt><dd id="a-font"></dd></dl>
+</aside>
+
+<main>
+  <div class="empty" id="empty" hidden>No boards yet. Type a theme above to make the first one.</div>
+  <iframe id="board" title="Current board" hidden></iframe>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const STEPS = ['Starting', 'Designing the look', 'Painting the background and icons', 'Cutting out and checking the icons', 'Assembling the board'];
+const ROLES = { sky: 'Scene', panel: 'Panel', tile: 'Tile', title: 'Title', text: 'Text', accent: 'Accent' };
+const IDLE = 'Type any theme. A new board takes about a minute.';
+let boards = [], current = null, busy = false;
+
+const api = async (url, opts) => { const r = await fetch(url, opts); const body = await r.json().catch(() => ({})); if (!r.ok) throw new Error(body.error || 'Request failed.'); return body; };
+const say = (html, err) => { $('status').innerHTML = html; $('status').classList.toggle('err', !!err); };
+
+async function show(slug, fresh) {
+  if (!boards.some((x) => x.slug === slug)) return;
+  current = slug;
+  const dir = 'boards/' + slug + '/', v = fresh ? '?v=' + Date.now() : '';
+  $('board').src = dir + 'index.html' + v;
+  $('board').hidden = false; $('empty').hidden = true;
+  chips();
+  // the assets panel reads the board's own spec file
+  const b = (await api(dir + 'spec.json' + v)).board;
+  if (current !== slug) return;
+  document.title = b.title + ' · Play48 board generator';
+  $('for').textContent = 'Generated for “' + b.theme + '”';
+  $('bglink').href = dir + 'background.jpg' + v;
+  $('bglink').replaceChildren(el('img', { src: dir + 'background.jpg' + v, alt: 'Background image' }));
+  $('icons').replaceChildren(...b.tiles.map((t, i) => { const src = dir + 'icon-' + (i + 1) + '.png' + v;
+    return el('li', {}, el('a', { href: src, target: '_blank', rel: 'noopener' }, el('img', { src, alt: '' })), t.name); }));
+  $('swatches').replaceChildren(...Object.entries(ROLES).map(([k, name]) => { const sw = el('i'); sw.style.background = b.palette[k];
+    return el('li', {}, sw, name, el('code', { textContent: b.palette[k] })); }));
+  $('a-title').textContent = b.title; $('a-tagline').textContent = b.tagline; $('a-font').textContent = b.font;
+  $('assets').hidden = false;
+}
+function chips() {
+  $('chips').replaceChildren(...(boards.length ? [el('span', { textContent: 'Boards so far:' })] : []),
+    ...boards.map((b) => { const c = el('button', { type: 'button', textContent: b.theme, onclick: () => show(b.slug) }); c.setAttribute('aria-pressed', b.slug === current); return c; }));
+}
+async function refresh() { boards = await api('api/boards'); chips(); $('empty').hidden = boards.length > 0; }
+
+async function watch(slug, theme) {
+  busy = true; $('go').disabled = true; $('go').textContent = 'Working…';
+  try {
+    for (;;) {
+      const s = await api('api/status?slug=' + encodeURIComponent(slug));
+      if (s.state === 'done') break;
+      if (s.state === 'error') throw new Error('That one did not work (' + s.error + '). Try again or change the wording.');
+      say('Making <b></b>: ' + STEPS[s.step] + ' (step ' + Math.max(1, s.step) + ' of 4, ' + s.seconds + 's)');
+      $('status').querySelector('b').textContent = theme;
+      await new Promise((r) => setTimeout(r, 1500));
+    }
+    await refresh(); await show(slug, true); say(IDLE); $('theme').value = '';
+  } catch (e) { say(e.message, true); }
+  busy = false; $('go').disabled = false; $('go').textContent = 'Reskin board';
+}
+
+$('form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const theme = $('theme').value.trim(); if (!theme || busy) return;
+  try { const { slug } = await api('api/generate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ theme }) }); watch(slug, theme); }
+  catch (err) { say(err.message, true); }
+});
+
+refresh().then(() => { if (boards.length) show(boards[boards.length - 1].slug); }).catch(() => say('Cannot reach the generator. Start it with: node server.mjs', true));
+</script>
+</body>
+</html>

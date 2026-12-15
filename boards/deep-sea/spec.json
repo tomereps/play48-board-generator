@@ -1,0 +1,179 @@
+{
+  "title": "Deep Sea Pop",
+  "tagline": "Match treasures of the midnight deep",
+  "font": "Baloo 2",
+  "palette": {
+    "sky": "#0b4a6f",
+    "panel": "#06203a",
+    "tile": "#d9f1f5",
+    "title": "#ffd166",
+    "text": "#e6f7fb",
+    "accent": "#2ee6c8"
+  },
+  "background": "A calm deep-blue underwater gradient with soft light rays from above, a few drifting bubbles and faint rounded rock silhouettes along the seabed.",
+  "icons": [
+    {
+      "name": "Red Coral",
+      "look": "chunky branching coral fan with rounded tips",
+      "color": "#e63946"
+    },
+    {
+      "name": "Starfish",
+      "look": "plump five-armed star with a few pale dots",
+      "color": "#ff8c2b"
+    },
+    {
+      "name": "Submarine",
+      "look": "stubby capsule-shaped mini sub with one round porthole and a short periscope",
+      "color": "#ffd23f"
+    },
+    {
+      "name": "Sea Turtle",
+      "look": "top-down chubby turtle with a domed oval shell and four rounded flippers",
+      "color": "#3fbf5f"
+    },
+    {
+      "name": "Round Fish",
+      "look": "side-view chubby fish with a round body and a fan-shaped tail",
+      "color": "#2f8fff"
+    },
+    {
+      "name": "Jellyfish",
+      "look": "glossy dome bell with four short wavy tentacles",
+      "color": "#a45ee5"
+    }
+  ],
+  "models": {
+    "spec": "anthropic/claude-fable-5.2",
+    "background": "openai/gpt-image-2.6/sunburst/text-to-image",
+    "icons": "openai/gpt-image-2.6/sunburst/text-to-image",
+    "cutout": "none needed"
+  },
+  "used_icons": [
+    {
+      "name": "Starfish",
+      "look": "plump five-armed star with a few pale dots",
+      "color": "#d76920"
+    },
+    {
+      "name": "Submarine",
+      "look": "stubby capsule-shaped mini sub with one round porthole and a short periscope",
+      "color": "#b58b2b"
+    },
+    {
+      "name": "Sea Turtle",
+      "look": "top-down chubby turtle with a domed oval shell and four rounded flippers",
+      "color": "#38923b"
+    },
+    {
+      "name": "Round Fish",
+      "look": "side-view chubby fish with a round body and a fan-shaped tail",
+      "color": "#1f71d1"
+    },
+    {
+      "name": "Jellyfish",
+      "look": "glossy dome bell with four short wavy tentacles",
+      "color": "#9e49c6"
+    }
+  ],
+  "board": {
+    "theme": "deep sea",
+    "slug": "deep-sea",
+    "title": "Deep Sea Pop",
+    "tagline": "Match treasures of the midnight deep",
+    "font": "Baloo 2",
+    "palette": {
+      "sky": "#0b4a6f",
+      "panel": "#06203a",
+      "tile": "#d9f1f5",
+      "title": "#ffd166",
+      "text": "#e6f7fb",
+      "accent": "#2ee6c8"
+    },
+    "tiles": [
+      {
+        "name": "Starfish",
+        "top": "#e3ded4",
+        "bottom": "#d8c3ad",
+        "edge": "#8c7a68"
+      },
+      {
+        "name": "Submarine",
+        "top": "#dde4d7",
+        "bottom": "#cdceb0",
+        "edge": "#84826b"
+      },
+      {
+        "name": "Sea Turtle",
+        "top": "#c8e5d9",
+        "bottom": "#a2d1b6",
+        "edge": "#63846f"
+      },
+      {
+        "name": "Round Fish",
+        "top": "#c4e0f2",
+        "bottom": "#9ac5e9",
+        "edge": "#5d7c96"
+      },
+      {
+        "name": "Jellyfish",
+        "top": "#d9d9f0",
+        "bottom": "#c5b8e5",
+        "edge": "#7d7193"
+      }
+    ],
+    "cols": 7,
+    "rows": 7,
+    "grid": [
+      2,
+      0,
+      2,
+      2,
+      4,
+      1,
+      1,
+      3,
+      1,
+      1,
+      2,
+      0,
+      3,
+      1,
+      0,
+      1,
+      1,
+      4,
+      0,
+      0,
+      2,
+      3,
+      3,
+      2,
+      1,
+      3,
+      2,
+      2,
+      4,
+      0,
+      2,
+      4,
+      3,
+      3,
+      1,
+      0,
+      4,
+      1,
+      4,
+      1,
+      4,
+      3,
+      1,
+      3,
+      4,
+      2,
+      2,
+      3,
+      2
+    ]
+  }
+}
